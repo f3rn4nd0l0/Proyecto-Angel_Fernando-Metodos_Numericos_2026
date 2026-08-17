@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Solución - Diferencias Divididas de Newton', content=~{::section})}">
+
+<body>
+    <section class="container my-4">
+        <div class="card shadow-sm border-primary">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Resultados: Diferencias Divididas de Newton</h3>
+            </div>
+            
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Tabla de Diferencias Divididas</h5>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered table-striped text-center align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>i</th>
+                                <th>Xᵢ</th>
+                                <th th:each="columna : ${respuesta.tablaDiferencias}">
+                                    <span th:if="${columna.orden == 0}">F(Xᵢ)</span>
+                                    <span th:if="${columna.orden == 1}">1ras Dif.Div.</span>
+                                    <span th:if="${columna.orden == 2}">2das Dif.Div.</span>
+                                    <span th:if="${columna.orden == 3}">3ras Dif.Div.</span>
+                                    <span th:if="${columna.orden == 4}">4tas Dif.Div.</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="i : ${#numbers.sequence(0, respuesta.puntosX.length - 1)}">
+                                <td class="fw-bold" th:text="${i}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.puntosX[i], 1, 4)}"></td>
+                                
+                                <td th:each="columna : ${respuesta.tablaDiferencias}">
+                                    <!-- Si el índice de fila 'i' es menor al tamaño de este arreglo, pintamos el valor (forma triangular)[cite: 3] -->
+                                    <span th:if="${i < columna.valores.length}" 
+                                          th:classappend="${i == 0} ? 'text-primary fw-bold' : ''"
+                                          th:text="${#numbers.formatDecimal(columna.valores[i], 1, 4)}"></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h5 class="fw-bold mt-4">Coeficientes (b₀ ... bₙ)</h5>
+                <div class="alert alert-secondary text-center">
+                    <div class="d-flex justify-content-center flex-wrap gap-4 mb-2">
+                        <span th:each="coef, iterStat : ${respuesta.coeficientes}">
+                            <strong th:if="${iterStat.index == 0}">F[X₀]:</strong>
+                            <strong th:if="${iterStat.index == 1}">F[X₀,X₁]:</strong>
+                            <strong th:if="${iterStat.index == 2}">F[X₀,X₁,X₂]:</strong>
+                            <strong th:if="${iterStat.index == 3}">F[X₀,X₁,X₂,X₃]:</strong>
+                            <strong th:if="${iterStat.index == 4}">F[X₀,X₁,X₂,X₃,X₄]:</strong>
+                            <span th:text="${#numbers.formatDecimal(coef, 1, 4)}"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="alert alert-info text-center mt-3">
+                    <h6 class="fw-bold text-dark">Polinomio de Interpolación:</h6>
+                    <h5 class="text-dark font-monospace mt-2" style="line-height: 1.8;">
+                        F(X) = 
+                        <span th:each="coef, iterStat : ${respuesta.coeficientes}">
+                            <span th:if="${iterStat.index > 0}"> <span th:text="${coef >= 0 ? ' + ' : ' - '}"></span> </span>
+                            <span th:text="${#numbers.formatDecimal(T(java.lang.Math).abs(coef), 1, 4)}"></span>
+                            
+                            <span th:if="${iterStat.index > 0}" th:each="j : ${#numbers.sequence(0, iterStat.index - 1)}">
+                                ·(X - <span th:text="${#numbers.formatDecimal(respuesta.puntosX[j], 1, 4)}"></span>)
+                            </span>
+                        </span>
+                    </h5>
+                </div>
+
+                <div class="row text-center mt-4 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card bg-light border-dark shadow-sm">
+                            <div class="card-body">
+                                <h5>Valor X: <span class="fw-bold" th:text="${respuesta.xEstimado}"></span></h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card bg-success text-white shadow-sm">
+                            <div class="card-body">
+                                <h5>Estimar F(X): <span class="fw-bold fs-4" th:text="${#numbers.formatDecimal(respuesta.resultadoFX, 1, 6)}"></span></h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-start mt-4">
+                    <a th:href="@{/ajustes}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Regresar</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

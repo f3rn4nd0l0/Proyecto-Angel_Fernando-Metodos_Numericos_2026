@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Regresión Lineal - Ajuste de Curvas', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="card-title mb-0"><i class="bi bi-graph-up"></i> Método de Regresión Lineal</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/ajustes/regresion-lineal}" th:object="${request}" method="post">
+                
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-6">
+                        <label for="numeroPuntos" class="form-label fw-bold">Número de puntos (n):</label>
+                        <input type="number" id="numeroPuntos" th:field="*{numeroPuntos}" 
+                               class="form-control" min="2" value="2" required 
+                               onchange="generarTablaPuntos()" onkeyup="generarTablaPuntos()">
+                        <div class="form-text">Debe ser un mínimo de 2 puntos.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="xEstimar" class="form-label fw-bold text-primary">Valor de X a estimar Y:</label>
+                        <input type="number" step="any" id="xEstimar" th:field="*{xEstimar}" 
+                               class="form-control border-primary" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2">Pares de Datos</h5>
+                    <div id="contenedorPuntos" class="table-responsive">
+                        <!-- Generado dinámicamente con JavaScript -->
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/ajustes}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Resolver por Regresión Lineal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script para generar dinámicamente los inputs de X e Y -->
+    <script th:inline="javascript">
+        function generarTablaPuntos() {
+            const n = parseInt(document.getElementById('numeroPuntos').value);
+            const contenedor = document.getElementById('contenedorPuntos');
+            
+            if (isNaN(n) || n < 2) {
+                contenedor.innerHTML = '<div class="alert alert-warning">Ingrese un número válido de puntos (mínimo 2).</div>';
+                return;
+            }
+
+            let html = '<table class="table table-bordered table-hover text-center align-middle w-75 mx-auto">';
+            html += '<thead class="table-light"><tr><th style="width: 10%;">i</th><th>Xᵢ (Variable Independiente)</th><th>Yᵢ (Variable Dependiente)</th></tr></thead><tbody>';
+
+            for (let i = 0; i < n; i++) {
+                html += `<tr>
+                    <td class="fw-bold">${i}</td>
+                    <td>
+                        <input type="number" step="any" name="xi[${i}]" class="form-control text-center" required placeholder="0.0" />
+                    </td>
+                    <td>
+                        <input type="number" step="any" name="yi[${i}]" class="form-control text-center" required placeholder="0.0" />
+                    </td>
+                </tr>`;
+            }
+            html += '</tbody></table>';
+            contenedor.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', generarTablaPuntos);
+    </script>
+</section>
+</body>
+</html>

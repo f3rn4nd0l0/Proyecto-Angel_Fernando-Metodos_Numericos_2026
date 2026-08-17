@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Regresión polinomial - Ajuste de Curvas', content=~{::section})}">
+<head>
+    <title>Regresión Polinomial - Ajuste de Curvas</title>
+</head>
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-info">
+        <div class="card-header bg-info text-white">
+            <h3 class="card-title mb-0"><i class="bi bi-graph-up"></i> Método de Regresión Polinomial</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/ajustes/regresion-polinomial}" th:object="${request}" method="post" id="formPolinomial">
+                
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-4">
+                        <label for="grado" class="form-label fw-bold">Grado del polinomio:</label>
+                        <select id="grado" th:field="*{grado}" class="form-select border-info" onchange="validarPuntosYGenerar()">
+                            <option value="1">1 (Lineal)</option>
+                            <option value="2">2 (Cuadrático)</option>
+                            <option value="3">3 (Cúbico)</option>
+                            <option value="4">4 (Cuarto orden)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="numeroPuntos" class="form-label fw-bold">Número de puntos (n):</label>
+                        <input type="number" id="numeroPuntos" th:field="*{numeroPuntos}" 
+                               class="form-control" value="2" required 
+                               onchange="validarPuntosYGenerar()" onkeyup="validarPuntosYGenerar()">
+                        <div class="form-text text-danger fw-bold mt-1" id="errorPuntos" style="display: none;">
+                            El número de puntos debe ser mayor al grado.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="xEstimar" class="form-label fw-bold">Valor de X a estimar Y:</label>
+                        <input type="number" step="any" id="xEstimar" th:field="*{xEstimar}" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2">Pares de Datos</h5>
+                    <div id="contenedorPuntos" class="table-responsive">
+                        <!-- Generado dinámicamente con JavaScript -->
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/ajustes}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-info text-white" id="btnResolver">Resolver por Regresión Polinomial</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        function validarPuntosYGenerar() {
+            const grado = parseInt(document.getElementById('grado').value);
+            const n = parseInt(document.getElementById('numeroPuntos').value);
+            const errorPuntos = document.getElementById('errorPuntos');
+            const btnResolver = document.getElementById('btnResolver');
+            const contenedor = document.getElementById('contenedorPuntos');
+            
+            // Validación: n > Grado
+            if (isNaN(n) || n <= grado) {
+                errorPuntos.style.display = 'block';
+                btnResolver.disabled = true;
+                contenedor.innerHTML = `<div class="alert alert-warning">Ingrese un número válido de puntos (mínimo ${grado + 1}).</div>`;
+                return;
+            }
+
+            errorPuntos.style.display = 'none';
+            btnResolver.disabled = false;
+
+            let html = '<table class="table table-bordered table-hover text-center align-middle w-75 mx-auto">';
+            html += '<thead class="table-light"><tr><th style="width: 10%;">i</th><th>Xᵢ</th><th>Yᵢ</th></tr></thead><tbody>';
+
+            for (let i = 0; i < n; i++) {
+                html += `<tr>
+                    <td class="fw-bold">${i}</td>
+                    <td><input type="number" step="any" name="xi[${i}]" class="form-control text-center" required placeholder="0.0" /></td>
+                    <td><input type="number" step="any" name="yi[${i}]" class="form-control text-center" required placeholder="0.0" /></td>
+                </tr>`;
+            }
+            html += '</tbody></table>';
+            contenedor.innerHTML = html;
+        }
+
+        // Ejecutar validación inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            const gradoSelect = document.getElementById('grado');
+            const nInput = document.getElementById('numeroPuntos');
+            if(parseInt(nInput.value) <= parseInt(gradoSelect.value)){
+                 nInput.value = parseInt(gradoSelect.value) + 1;
+            }
+            validarPuntosYGenerar();
+        });
+    </script>
+</section>
+</body>
+</html>

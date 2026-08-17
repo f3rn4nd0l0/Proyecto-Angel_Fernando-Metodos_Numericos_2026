@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Solución - Interpolación de Lagrange', content=~{::section})}">
+<body>
+<section>
+    <div class="container mt-4">
+        <h2 class="mb-4 text-primary">Resultados: Interpolación de Lagrange</h2>
+
+        <div class="table-responsive mb-4 shadow-sm">
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>i</th>
+                        <th>Xi</th>
+                        <th>F(Xi)</th>
+                        <!-- Generación dinámica de columnas L0(x)... Ln(x) -->
+                        <th th:each="termino : ${resultado.terminos}" th:text="'L' + ${termino.indice} + '(x)'"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="i : ${#numbers.sequence(0, resultado.puntosX.length - 1)}">
+                        <td th:text="${i}"></td>
+                        <td th:text="${resultado.puntosX[i]}"></td>
+                        <td th:text="${resultado.puntosFX[i]}"></td>
+                        <td th:each="termino : ${resultado.terminos}">
+                            <span th:if="${termino.indice == i}" th:text="${termino.valorLi}" class="fw-bold text-success"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
+
+        <div class="alert alert-success shadow-sm border-0">
+            <h4 class="alert-heading fw-bold">Resultado Final</h4>
+            <p class="mb-2 fs-5"><strong>X = </strong> <span th:text="${resultado.xEstimado}"></span></p>
+            <hr>
+            <p class="mb-0 fs-3 text-dark">
+                <strong>Estimar F(X) = </strong> <span th:text="${#numbers.formatDecimal(resultado.resultadoFX, 1, 8)}" class="text-success fw-bold"></span>
+            </p>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/ajustes}" class="btn btn-outline-secondary px-4 shadow-sm">Regresar</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

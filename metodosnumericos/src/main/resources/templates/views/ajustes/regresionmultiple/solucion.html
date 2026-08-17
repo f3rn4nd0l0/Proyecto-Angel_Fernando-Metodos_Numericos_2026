@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/base :: 
+    html(title='Regresión Lineal Múltiple Solucion - Ajuste de Curvas', 
+content=~{::section})}">
+<body>
+    <section class="container my-4">
+        <div class="card shadow-sm border-primary">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Resultados de Regresión Lineal Múltiple</h3>
+            </div>
+            
+            <div class="card-body">
+                <h5 class="fw-bold">Tabla de Datos y Sumatorias</h5>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered table-striped text-center align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>k</th>
+                                <th>xi1</th>
+                                <th>xi2</th>
+                                <th>yi</th>
+                                <th>SUM xi1</th>
+                                <th>SUM xi2</th>
+                                <th>Sum Xi1·Yi</th>
+                                <th>Sum xi2·Yi</th>
+                                <th>SUM xi1·xi2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="x1, iter : ${respuesta.puntosX1}">
+                                <td th:text="${iter.index}"></td>
+                                <td th:text="${#numbers.formatDecimal(x1, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.puntosX2[iter.index], 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.puntosY[iter.index], 1, 4)}"></td>
+                                <!-- Productos por fila[cite: 3] -->
+                                <td th:text="${#numbers.formatDecimal(x1 * x1, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.puntosX2[iter.index] * respuesta.puntosX2[iter.index], 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(x1 * respuesta.puntosY[iter.index], 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.puntosX2[iter.index] * respuesta.puntosY[iter.index], 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(x1 * respuesta.puntosX2[iter.index], 1, 4)}"></td>
+                            </tr>
+                            <tr class="fw-bold table-warning">
+                                <td>Σ Totales</td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX1i, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX2i, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumYi, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX1i2, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX2i2, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX1iYi, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX2iYi, 1, 4)}"></td>
+                                <td th:text="${#numbers.formatDecimal(respuesta.sumX1iX2i, 1, 4)}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Matrices del Sistema Normal[cite: 3] -->
+                <div class="row mb-4 text-center">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">MATRIZ A</h6>
+                        <table class="table table-bordered w-75 mx-auto">
+                            <tbody>
+                                <tr th:each="fila : ${respuesta.matrizA}">
+                                    <td th:each="val : ${fila}" th:text="${#numbers.formatDecimal(val, 1, 4)}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">VECTOR B</h6>
+                        <table class="table table-bordered w-50 mx-auto">
+                            <tbody>
+                                <tr th:each="val : ${respuesta.vectorB}">
+                                    <td th:text="${#numbers.formatDecimal(val, 1, 4)}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Coeficientes y Ecuación del Modelo[cite: 3] -->
+                <div class="alert alert-info text-center">
+                    <strong>a0:</strong> <span th:text="${#numbers.formatDecimal(respuesta.a0, 1, 4)}"></span> | 
+                    <strong>a1:</strong> <span th:text="${#numbers.formatDecimal(respuesta.a1, 1, 4)}"></span> |
+                    <strong>a2:</strong> <span th:text="${#numbers.formatDecimal(respuesta.a2, 1, 4)}"></span><br>
+                    <h5 class="mt-2 text-dark">
+                        Modelo: Y = <span th:text="${#numbers.formatDecimal(respuesta.a0, 1, 4)}"></span> 
+                        + (<span th:text="${#numbers.formatDecimal(respuesta.a1, 1, 4)}"></span>)·X1 
+                        + (<span th:text="${#numbers.formatDecimal(respuesta.a2, 1, 4)}"></span>)·X2
+                    </h5>
+                </div>
+
+                <!-- Indicadores de Calidad del Ajuste[cite: 3] -->
+                <div class="row text-center mb-4">
+                    <div class="col-md-2 border p-2"><strong>SumSr:</strong><br><span th:text="${#numbers.formatDecimal(respuesta.sumSr, 1, 4)}"></span></div>
+                    <div class="col-md-2 border p-2"><strong>SumSt:</strong><br><span th:text="${#numbers.formatDecimal(respuesta.sumSt, 1, 4)}"></span></div>
+                    <div class="col-md-3 border p-2 text-primary"><strong>Sy/x:</strong><br><span th:text="${#numbers.formatDecimal(respuesta.syx, 1, 4)}"></span></div>
+                    <div class="col-md-2 border p-2 text-success"><strong>r²:</strong><br><span th:text="${#numbers.formatDecimal(respuesta.r2, 1, 4)}"></span></div>
+                    <div class="col-md-3 border p-2 text-success"><strong>r:</strong><br><span th:text="${#numbers.formatDecimal(respuesta.r, 1, 4)}"></span></div>
+                </div>
+
+                <!-- Resultado de Estimación[cite: 3] -->
+                <div class="alert alert-success text-center shadow-sm">
+                    <h5 class="mb-0">
+                        Estimación: Para X1 = <span th:text="${respuesta.x1Estimado}"></span> 
+                        y X2 = <span th:text="${respuesta.x2Estimado}"></span>, 
+                        Y = <span class="fw-bold fs-4" th:text="${#numbers.formatDecimal(respuesta.yEstimado, 1, 4)}"></span>
+                    </h5>
+                </div>
+
+                <!-- Navegación[cite: 3] -->
+                <div class="d-flex justify-content-start mt-4">
+                    <a th:href="@{/ajustes}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Regresar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

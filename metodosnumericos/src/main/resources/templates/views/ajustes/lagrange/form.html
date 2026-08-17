@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- 33.4: Formulario dinámico para Lagrange -->
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Ajustes de Curvas - Lagrange', content=~{::section})}">
+<body>
+<section class="container mt-5">
+    <h2>Polinomio de Interpolación de Lagrange</h2>
+    <form th:action="@{/ajustes/lagrange}" th:object="${lagrangeRequest}" method="post">
+        
+        <div class="mb-3">
+            <label for="numeroPuntos" class="form-label">Número de puntos (grado máximo 4)</label>
+            <select class="form-select" id="numeroPuntos" th:field="*{numeroPuntos}" onchange="generarTabla()">
+                <option value="2">2 Puntos</option>
+                <option value="3">3 Puntos</option>
+                <option value="4">4 Puntos</option>
+                <option value="5">5 Puntos</option>
+            </select>
+        </div>
+
+        <div class="mb-3" id="tablaPuntosContainer">
+            <!-- La tabla se generará mediante JavaScript -->
+        </div>
+
+        <div class="mb-3">
+            <label for="xEstimar" class="form-label">Valor de X a estimar F(X)</label>
+            <input type="number" step="any" class="form-control" id="xEstimar" th:field="*{xEstimar}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Resolver por Lagrange</button>
+        <a th:href="@{/ajustes}" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+    <script th:inline="javascript">
+        function generarTabla() {
+            const numeroPuntos = document.getElementById('numeroPuntos').value;
+            const container = document.getElementById('tablaPuntosContainer');
+            
+            let html = '<table class="table table-bordered"><thead><tr><th>Xi</th><th>F(Xi)</th></tr></thead><tbody>';
+            
+            for (let i = 0; i < numeroPuntos; i++) {
+                html += `
+                    <tr>
+                        <td><input type="number" step="any" class="form-control" name="xi[${i}]" required placeholder="X${i}"></td>
+                        <td><input type="number" step="any" class="form-control" name="fxi[${i}]" required placeholder="F(X${i})"></td>
+                    </tr>
+                `;
+            }
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        window.onload = generarTabla;
+    </script>
+</section>
+</body>
+</html>

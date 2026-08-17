@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Regresión Lineal Múltiple - Ajuste de Curvas', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0"><i class="bi bi-bar-chart-steps"></i> Regresión Lineal Múltiple</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/ajustes/regresion-multiple}" th:object="${request}" method="post">
+                
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-4">
+                        <label for="numeroPuntos" class="form-label fw-bold">Número de puntos (k):</label>
+                        <input type="number" id="numeroPuntos" th:field="*{numeroPuntos}" 
+                               class="form-control" min="3" value="3" required 
+                               onchange="generarTablaPuntos()" onkeyup="generarTablaPuntos()">
+                        <div class="form-text">Debe ser un mínimo de 3 puntos.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="x1Estimar" class="form-label fw-bold text-success">Valor de X1 a estimar:</label>
+                        <input type="number" step="any" id="x1Estimar" th:field="*{x1Estimar}" class="form-control border-success" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="x2Estimar" class="form-label fw-bold text-success">Valor de X2 a estimar:</label>
+                        <input type="number" step="any" id="x2Estimar" th:field="*{x2Estimar}" class="form-control border-success" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2">Pares de Datos (Variables Independientes y Dependiente)</h5>
+                    <div id="contenedorPuntos" class="table-responsive">
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/ajustes}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Resolver por Regresión Lineal Múltiple</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        function generarTablaPuntos() {
+            const k = parseInt(document.getElementById('numeroPuntos').value);
+            const contenedor = document.getElementById('contenedorPuntos');
+            
+            if (isNaN(k) || k < 3) {
+                contenedor.innerHTML = '<div class="alert alert-warning">Ingrese un número válido de puntos (mínimo 3).</div>';
+                return;
+            }
+
+            let html = '<table class="table table-bordered table-hover text-center align-middle w-100 mx-auto">';
+            html += '<thead class="table-light"><tr><th style="width: 5%;">k</th><th>X1ᵢ</th><th>X2ᵢ</th><th>Yᵢ</th></tr></thead><tbody>';
+
+            for (let i = 0; i < k; i++) {
+                html += `<tr>
+                    <td class="fw-bold">${i}</td>
+                    <td><input type="number" step="any" name="x1i[${i}]" class="form-control text-center" required placeholder="0.0" /></td>
+                    <td><input type="number" step="any" name="x2i[${i}]" class="form-control text-center" required placeholder="0.0" /></td>
+                    <td><input type="number" step="any" name="yi[${i}]" class="form-control text-center" required placeholder="0.0" /></td>
+                </tr>`;
+            }
+            html += '</tbody></table>';
+            contenedor.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', generarTablaPuntos);
+    </script>
+</section>
+</body>
+</html>
