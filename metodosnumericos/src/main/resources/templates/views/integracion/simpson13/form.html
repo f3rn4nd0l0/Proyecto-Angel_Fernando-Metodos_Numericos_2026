@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Simpson 1/3', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">Método de Simpson 1/3 (Aplicación Simple)</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/integracion/simpson-1-3}" th:object="${simpson13}" method="post">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Límite inferior (a)</label>
+                        <input type="number" step="any" th:field="*{a}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Límite superior (b)</label>
+                        <input type="number" step="any" th:field="*{b}" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Función F(x)</label>
+                        <input type="text" th:field="*{fx}" class="form-control" required>
+                        <div class="form-text">La aplicación simple de Simpson 1/3 divide el intervalo [a,b] en 2 segmentos iguales (3 puntos).</div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Resolver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

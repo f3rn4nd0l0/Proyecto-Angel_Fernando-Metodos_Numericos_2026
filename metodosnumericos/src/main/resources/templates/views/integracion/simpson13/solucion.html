@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Solución - Método Simpson 1/3', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="card-title mb-0">Resultados: Método de Simpson 1/3</h3>
+        </div>
+        <div class="card-body">
+            <!-- Datos de entrada[cite: 3] -->
+            <div class="row mb-4 bg-light p-3 rounded">
+                <div class="col-md-4"><strong>Límite inferior (A):</strong> <span th:text="${respuesta.a}"></span></div>
+                <div class="col-md-4"><strong>Límite superior (B):</strong> <span th:text="${respuesta.b}"></span></div>
+                <div class="col-md-4"><strong>Función F(x):</strong> <span th:text="${respuesta.fx}"></span></div>
+            </div>
+
+            <div class="alert alert-info text-center">
+                <h5 class="mb-0">h = <strong th:text="${#numbers.formatDecimal(respuesta.h, 1, 6)}"></strong></h5>
+            </div>
+
+            <!-- Tabla de Puntos[cite: 3] -->
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered table-striped text-center">
+                    <thead class="table-light">
+                        <tr><th>i</th><th>X</th><th>F(x)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="punto : ${respuesta.puntos}">
+                            <td class="fw-bold" th:text="${punto.i}"></td>
+                            <td th:text="${#numbers.formatDecimal(punto.xi, 1, 6)}"></td>
+                            <td th:text="${#numbers.formatDecimal(punto.fxi, 1, 6)}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- INTEGRAL[cite: 3] -->
+            <div class="alert alert-success text-center">
+                <h4>INTEGRAL</h4>
+                <h2 class="fw-bold" th:text="${#numbers.formatDecimal(respuesta.integral, 1, 8)}"></h2>
+            </div>
+
+            <!-- SOLUCION ANALITICA y ErrorT (Opcional)[cite: 3] -->
+            <div th:if="${respuesta.valorExacto != null}" class="alert alert-warning text-center">
+                <h5>SOLUCION ANALITICA: <span th:text="${respuesta.valorExacto}"></span></h5>
+                <h4 class="text-danger">ErrorT: <span th:text="${#numbers.formatDecimal(respuesta.errorT, 1, 8)}"></span>%</h4>
+            </div>
+
+            <a th:href="@{/integracion}" class="btn btn-secondary mt-3">Regresar</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

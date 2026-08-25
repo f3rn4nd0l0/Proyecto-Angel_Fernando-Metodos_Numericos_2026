@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Método del Trapecio', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="card-title mb-0"><i class="bi bi-calculator"></i> Método del Trapecio</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/integracion/trapecio}" th:object="${trapecio}" method="post">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="a" class="form-label fw-bold">Límite inferior (a)</label>
+                        <input type="number" step="any" id="a" th:field="*{a}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="b" class="form-label fw-bold">Límite superior (b)</label>
+                        <input type="number" step="any" id="b" th:field="*{b}" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="fx" class="form-label fw-bold">Función F(x)</label>
+                        <input type="text" id="fx" th:field="*{fx}" class="form-control" required placeholder="Ej: 6+3*cos(x)">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="n" class="form-label fw-bold">Número de segmentos (N)</label>
+                        <input type="number" id="n" th:field="*{n}" class="form-control" min="1" required>
+                        <div class="form-text text-muted">
+                            N=1 aplica la regla del trapecio una sola vez; N&gt;1 divide el intervalo en N segmentos iguales (aplicación múltiple).
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Resolver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

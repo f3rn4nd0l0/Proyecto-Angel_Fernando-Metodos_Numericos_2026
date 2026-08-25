@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Simpson 1/3 de aplicacion multiple', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">Método de Simpson 1/3 (Aplicación Múltiple)</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/integracion/simpson-1-3-multiple}" th:object="${simpson13Multiple}" method="post" id="formSimpsonMultiple">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Límite inferior (a)</label>
+                        <input type="number" step="any" th:field="*{a}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Límite superior (b)</label>
+                        <input type="number" step="any" th:field="*{b}" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Función F(x)</label>
+                        <input type="text" th:field="*{fx}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Número de segmentos (N, debe ser par)</label>
+                        <input type="number" th:field="*{n}" id="inputN" class="form-control" min="2" required>
+                        <div class="form-text text-muted">Simpson 1/3 múltiple requiere un número par de segmentos, ya que agrupa los intervalos en parejas para ajustar una parábola en cada par.</div>
+                        <div id="errorN" class="text-danger d-none mt-1 small fw-bold">El número de segmentos (N) debe ser par.</div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Resolver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Script de validación de cliente para N[cite: 3] -->
+    <script>
+        document.getElementById('formSimpsonMultiple').addEventListener('submit', function(e) {
+            const inputN = document.getElementById('inputN');
+            const errorN = document.getElementById('errorN');
+            const valorN = parseInt(inputN.value, 10);
+            
+            if (valorN % 2 !== 0) {
+                e.preventDefault();
+                errorN.classList.remove('d-none');
+                inputN.classList.add('is-invalid');
+            } else {
+                errorN.classList.add('d-none');
+                inputN.classList.remove('is-invalid');
+            }
+        });
+    </script>
+</section>
+</body>
+</html>

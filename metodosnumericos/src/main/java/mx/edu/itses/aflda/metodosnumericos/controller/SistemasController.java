@@ -41,10 +41,6 @@ public class SistemasController {
         return "views/sistemas/index";
     }
 
-    // ==========================================
-    // MÉTODOS DIRECTOS
-    // ==========================================
-
     @GetMapping("/determinantes")
     public String metodoDeterminantes(Model model) {
         model.addAttribute("seccion", "Sistemas lineales");

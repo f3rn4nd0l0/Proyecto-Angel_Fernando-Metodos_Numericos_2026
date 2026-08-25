@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Solución - integracion para dos variables', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">Resultados: Integración Doble</h3>
+        </div>
+        <div class="card-body">
+            <!-- 52.1 Datos Capturados[cite: 3] -->
+            <div class="row mb-3 bg-light p-3 rounded text-center">
+                <div class="col-md-2"><strong>A:</strong> <span th:text="${respuesta.a}"></span></div>
+                <div class="col-md-2"><strong>B:</strong> <span th:text="${respuesta.b}"></span></div>
+                <div class="col-md-2"><strong>C:</strong> <span th:text="${respuesta.c}"></span></div>
+                <div class="col-md-2"><strong>D:</strong> <span th:text="${respuesta.d}"></span></div>
+                <div class="col-md-2"><strong>N:</strong> <span th:text="${respuesta.n}"></span></div>
+                <div class="col-md-2"><strong>Método:</strong> <span th:text="${respuesta.metodo}"></span></div>
+            </div>
+            
+            <div class="alert alert-info text-center">
+                <h5>Función F(x,y): <strong th:text="${respuesta.fxy}"></strong></h5>
+                <h6 class="mb-0"><strong>hX = </strong> <span th:text="${#numbers.formatDecimal(respuesta.hx, 1, 6)}"></span> | <strong>hY = </strong> <span th:text="${#numbers.formatDecimal(respuesta.hy, 1, 6)}"></span></h6>
+            </div>
+
+            <!-- 52.1 Tabla Central Dinámica[cite: 3] -->
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered table-striped text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Valores para X &rarr;<br>j \ i</th>
+                            <th th:each="vx : ${respuesta.valoresX}" th:text="${#numbers.formatDecimal(vx, 1, 4)}"></th>
+                            <th th:if="${respuesta.metodo == 'TRAPECIO'}">TRAPECIO X</th>
+                            <th th:unless="${respuesta.metodo == 'TRAPECIO'}">SIMPSON 1/3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="fila : ${respuesta.filas}">
+                            <td class="fw-bold" th:text="${#numbers.formatDecimal(fila.yj, 1, 4)}"></td>
+                            <td th:each="valor : ${fila.valoresFila}" th:text="${#numbers.formatDecimal(valor, 1, 6)}"></td>
+                            <td class="table-info fw-bold" th:text="${#numbers.formatDecimal(fila.resultadoParcial, 1, 6)}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Resultado de integrar en Y los valores parciales (TRAPECIO Y / SIMPSON 1/3) -->
+            <div class="table-responsive mb-4" style="max-width: 300px; margin: 0 auto;">
+                <table class="table table-bordered text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th th:if="${respuesta.metodo == 'TRAPECIO'}">TRAPECIO Y</th>
+                            <th th:unless="${respuesta.metodo == 'TRAPECIO'}">SIMPSON 1/3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="table-info fw-bold" th:text="${#numbers.formatDecimal(respuesta.integralFinal, 1, 6)}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 52.1 INTEGRAL FINAL[cite: 3] -->
+            <div class="alert alert-success text-center">
+                <h4>INTEGRAL</h4>
+                <h2 class="fw-bold mb-0" th:text="${#numbers.formatDecimal(respuesta.integralFinal, 1, 8)}"></h2>
+            </div>
+
+            <div class="d-flex mt-4">
+                <a th:href="@{/integracion}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Regresar</a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

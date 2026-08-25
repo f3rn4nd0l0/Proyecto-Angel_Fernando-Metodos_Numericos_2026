@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Solución - Método Simpson 3/8', content=~{::section})}">
+<body>
+    <section class="container my-4">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="bi bi-calculator"></i> Resultados: Método de Simpson 3/8</h3>
+            </div>
+            
+            <div class="card-body">
+                <!-- Datos de entrada[cite: 3] -->
+                <div class="row mb-4 bg-light p-3 rounded">
+                    <div class="col-md-4"><strong>Límite inferior (A):</strong> <span th:text="${respuesta.a}"></span></div>
+                    <div class="col-md-4"><strong>Límite superior (B):</strong> <span th:text="${respuesta.b}"></span></div>
+                    <div class="col-md-4"><strong>Función F(x):</strong> <span th:text="${respuesta.fx}"></span></div>
+                </div>
+
+                <!-- Ancho del segmento (h)[cite: 3] -->
+                <div class="alert alert-info text-center">
+                    <h5 class="mb-0">Ancho del segmento (h) = <strong th:text="${#numbers.formatDecimal(respuesta.h, 1, 6)}"></strong></h5>
+                </div>
+
+                <!-- Tabla de Puntos (i, X, F(x))[cite: 3] -->
+                <h5 class="fw-bold mt-4">Puntos Evaluados (4 Puntos)</h5>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered table-striped text-center align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>i</th>
+                                <th>X</th>
+                                <th>F(x)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="punto : ${respuesta.puntos}">
+                                <td class="fw-bold" th:text="${punto.i}"></td>
+                                <td th:text="${#numbers.formatDecimal(punto.xi, 1, 6)}"></td>
+                                <td th:text="${#numbers.formatDecimal(punto.fxi, 1, 6)}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Resultado Final (INTEGRAL)[cite: 3] -->
+                <div class="alert alert-success text-center shadow-sm">
+                    <h4>INTEGRAL</h4>
+                    <h2 class="fw-bold mb-0" th:text="${#numbers.formatDecimal(respuesta.integral, 1, 8)}"></h2>
+                </div>
+
+                <!-- Cálculo Condicional de ErrorT[cite: 3] -->
+                <div th:if="${respuesta.valorExacto != null}" class="alert alert-warning text-center shadow-sm mt-3">
+                    <h5 class="mb-1">Error Relativo Porcentual Verdadero (ErrorT)</h5>
+                    <h4 class="fw-bold mb-0 text-danger">
+                        <span th:text="${#numbers.formatDecimal(respuesta.errorT, 1, 8)}"></span>%
+                    </h4>
+                    <small class="text-muted">Comparado contra el valor exacto de: <span th:text="${respuesta.valorExacto}"></span></small>
+                </div>
+
+                <!-- Botón de acción[cite: 3] -->
+                <div class="d-flex justify-content-start mt-4">
+                    <a th:href="@{/integracion}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Regresar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

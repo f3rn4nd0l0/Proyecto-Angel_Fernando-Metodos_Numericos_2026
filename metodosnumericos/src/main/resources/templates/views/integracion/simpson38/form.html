@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Método de Simpson 3/8', content=~{::section})}">
+<body>
+<section class="container my-4">
+    <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+            <h3 class="card-title mb-0"><i class="bi bi-calculator"></i> Método de Simpson 3/8 (Aplicación Simple)</h3>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/integracion/simpson-3-8}" th:object="${simpson38}" method="post">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="a" class="form-label fw-bold">Límite inferior (a)</label>
+                        <input type="number" step="any" id="a" th:field="*{a}" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="b" class="form-label fw-bold">Límite superior (b)</label>
+                        <input type="number" step="any" id="b" th:field="*{b}" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="fx" class="form-label fw-bold">Función F(x)</label>
+                        <input type="text" id="fx" th:field="*{fx}" class="form-control" required placeholder="Ej: 6+3*cos(x)">
+                        <div class="form-text text-muted">
+                            La aplicación simple de Simpson 3/8 divide el intervalo [a,b] en 3 segmentos iguales (4 puntos).
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a th:href="@{/integracion}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Resolver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

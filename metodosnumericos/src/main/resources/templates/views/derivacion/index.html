@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/base :: html(title='Derivación', content=~{::section})}">
+<body>
+    <section class="container my-4">
+        <h2 class="mb-4">Unidad V.- Derivación</h2>
+        <p class="lead">
+            Cálculo de derivaciones implementando las formulaciones para el cálculo de derivadas de hasta 4to orden.
+        </p>
+        
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Métodos de Solución</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <a th:href="@{/derivacion/diferenciacion-numerica}" class="text-decoration-none fw-bold">
+                        Diferenciación numérica
+                    </a>
+                    <p class="mb-0 text-muted small">Implementar las formulaciones para el cálculo de derivadas de hasta 4to orden.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+</body>
+</html>
